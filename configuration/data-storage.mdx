@@ -1,0 +1,81 @@
+---
+title: "Where and how scheduling data is stored in your vault"
+description: "Where Obsidian Spaced Repetition writes scheduling information: inline HTML comments in notes, YAML frontmatter, and the plugin's data.json file."
+---
+
+The plugin needs to persist scheduling information — due dates, intervals, and ease factors — so that it knows when each card or note should next be reviewed. All of this data is stored inside your vault, which means it travels with your notes and is compatible with any sync solution you already use.
+
+## Flashcard scheduling comments
+
+When you review a flashcard for the first time, the plugin appends an HTML comment immediately after the card's text. The comment encodes the next due date, the current interval in days, and the ease factor.
+
+```
+<!--SR:!2024-08-16,51,230-->
+```
+
+The fields inside the comment are `!YYYY-MM-DD,interval,ease`.
+
+By default the comment is placed on the **line following** the card text. If you prefer it on the **same line**, enable the `cardCommentOnSameLine` setting.
+
+**Example — comment on next line (default):**
+
+```markdown
+The RCU and WCU limits for a single partition key value::3000 RCU, 1000 WCU
+<!--SR:!2024-08-16,51,230-->
+```
+
+**Example — comment on same line:**
+
+```markdown
+The RCU and WCU limits for a single partition key value::3000 RCU, 1000 WCU <!--SR:!2024-08-16,51,230-->
+```
+
+The comment is invisible when the note is rendered in Obsidian's reading view, so it does not clutter the note content.
+
+## Note scheduling (frontmatter)
+
+For whole-note review (as opposed to individual flashcards), the scheduling information is stored in the YAML frontmatter at the top of the file using three dedicated fields.
+
+```yaml
+---
+sr-due: 2024-07-01
+sr-interval: 3
+sr-ease: 269
+---
+```
+
+| Field | Description |
+|-------|-------------|
+| `sr-due` | The date the note is next due for review, in `YYYY-MM-DD` format. |
+| `sr-interval` | The current interval in days between reviews. |
+| `sr-ease` | The current ease factor (as an integer percentage, e.g. `269` = 2.69×). |
+
+These fields are written automatically when you review a note. You should not need to edit them manually.
+
+## Plugin settings (data.json)
+
+All user-configured settings are serialized to JSON and saved at:
+
+```
+.obsidian/plugins/obsidian-spaced-repetition/data.json
+```
+
+This file is read on startup and written whenever you change a setting in the plugin's settings tab. It is a standard Obsidian plugin data file and is managed entirely by the plugin.
+
+<Note>
+  If you share your vault with a sync service, this file will also sync. Your settings will therefore follow you across devices automatically.
+</Note>
+
+## Card postponement list
+
+When the `burySiblingCards` setting is enabled and you review a card, the plugin records all sibling cards (other cards from the same note that share the same question) so they are not shown again until the following day. This list is also stored inside `data.json`.
+
+To save space, the plugin does not store the full card text. Instead, it stores a small numeric **hash fingerprint** of each card. The fingerprint is sufficient to identify a card without duplicating its content.
+
+The postponement list is automatically cleared at the start of a new day (as determined by the `startOfDay` setting).
+
+## Planned: single scheduling file
+
+<Warning>
+  The ability to move all scheduling data out of individual notes and into a single dedicated file has not yet been implemented. Until it is, all flashcard scheduling comments remain inline in your Markdown files and note scheduling data remains in frontmatter. Track progress at [GitHub issue #162](https://github.com/st3v3nmw/obsidian-spaced-repetition/issues/162).
+</Warning>

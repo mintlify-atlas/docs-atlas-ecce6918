@@ -1,0 +1,145 @@
+---
+title: "Cloze deletion flashcard patterns and configuration"
+description: "Use highlight, bold, curly-brace, or custom patterns for cloze cards. Each deletion in one text block produces a sibling card shown on its own review day."
+---
+
+Cloze cards let you write a single sentence or passage and mark one or more words or phrases to be hidden during review. Each hidden portion is called a *cloze deletion*. The front of the card shows the full text with the deletion replaced by `[...]`; the back reveals the complete text.
+
+## Cloze patterns
+
+The plugin ships with three built-in cloze patterns and supports unlimited custom patterns. Each pattern can be enabled or disabled independently in settings.
+
+### Highlight cloze (`==text==`)
+
+Enabled by default (`convertHighlightsToClozes: true`). Wrap any word or phrase in Obsidian highlight syntax:
+
+```markdown
+The first female prime minister of Australia was ==Julia Gillard==
+```
+
+Front: `The first female prime minister of Australia was [...]`
+
+Back: `The first female prime minister of Australia was Julia Gillard`
+
+### Bold cloze (`**text**`)
+
+Disabled by default (`convertBoldTextToClozes: false`). Uses Markdown bold syntax as the delimiter:
+
+```markdown
+The speed of light is **299,792,458** metres per second.
+```
+
+### Curly-brace cloze (`{{text}}`)
+
+Disabled by default (`convertCurlyBracketsToClozes: false`). Uses double curly braces:
+
+```markdown
+The capital of France is {{Paris}}.
+```
+
+## Enabling and disabling patterns
+
+Each built-in pattern has a corresponding toggle in settings:
+
+| Setting key | Controls |
+| --- | --- |
+| `convertHighlightsToClozes` | `==highlight==` pattern (default: on) |
+| `convertBoldTextToClozes` | `**bold**` pattern (default: off) |
+| `convertCurlyBracketsToClozes` | `{{curly braces}}` pattern (default: off) |
+
+## Custom cloze patterns
+
+You can define your own patterns using the `clozePatterns` setting. Patterns use a template syntax where:
+
+- `answer` marks the position of the deleted text.
+- `[123]` (optional) marks where a sequence number goes.
+- `[hint]` (optional) marks where a hint goes.
+- Brackets `[]` wrap optional parts; escape literal brackets inside patterns with `\\`.
+
+For example, to use Anki-style clozes (`{{1::text::hint}}`):
+
+```
+{{[123::]answer[::hint]}}
+```
+
+Multiple patterns can be added, one per line in the settings field. Once defined, you can mix them in a single note:
+
+```markdown
+This note has both ==highlighted clozes==[^1] and {{2::anki like clozes}}
+```
+
+<Warning>
+  Custom cloze patterns must not conflict with flashcard separators. For example, the Anki-like pattern `{{[123::]answer[::hint]}}` conflicts with the default single-line separator `::` — you would need to change one of them.
+</Warning>
+
+<Warning>
+  Literal brackets inside a pattern must be escaped with `\\`. For example: `==answer==[^\\[hint\\]][\\[^123\\]]`.
+</Warning>
+
+## Cloze types
+
+The plugin supports three cloze subtypes based on how deletions are grouped and ordered.
+
+<AccordionGroup>
+  <Accordion title="Simplified clozes">
+    Each deletion is asked independently. You can add a hint using footnote-style syntax:
+
+    ```markdown
+    This ==note== doesn't need to have ==number==^[hint] on clozes
+    ```
+
+    Card 1 front: `This [...] doesn't need to have number on clozes`
+
+    Card 2 front: `This note doesn't need to have [hint] on clozes`
+
+    Both cards share the same back: the complete, unmodified text.
+  </Accordion>
+  <Accordion title="Classic clozes (numbered)">
+    Deletions share a sequence number that groups them onto the same card. Useful when two pieces of information should be tested together.
+
+    ```markdown
+    This is a ==cloze==^[a hint][^1]. This is ==too, but without hint==[^2]. And this one is asked ==together with the first cloze==[^1].
+    ```
+
+    Card 1 asks deletions `[^1]` together; card 2 asks `[^2]` alone.
+  </Accordion>
+  <Accordion title="Generalized cloze overlapping">
+    Each deletion gets its own action code controlling how it behaves on every card:
+
+    - `a` — ask (hide on front, show on back)
+    - `h` — hide (hidden on both front and back)
+    - `s` — show (visible on both front and back)
+
+    ```markdown
+    ==Context that could spoil items 1 and 3==[^hshs]
+    - ==Item 1==[^ashh]
+    - ==Item 2==[^hash]
+    - ==Item 3==[^hhas]
+    - ==Item 4==[^hhha]
+    ```
+
+    Four cards are generated; each item is asked in sequence with its appropriate context shown or hidden.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  All deletions within a single flashcard must use the same cloze type. Mixing, for example, a simplified cloze with a classic (numbered) cloze in the same card is not supported.
+</Note>
+
+## Multiple deletions and sibling cards
+
+When a single piece of cloze flashcard text contains more than one deletion, one card is generated per deletion. These cards are *sibling cards*. Each card hides one deletion while showing all others.
+
+```markdown
+The first female ==prime minister== of Australia was ==Julia Gillard==
+```
+
+Card 1 front: `The first female [...] of Australia was Julia Gillard`
+
+Card 2 front: `The first female prime minister of Australia was [...]`
+
+When **Bury sibling cards until the next day** is enabled, only one sibling is shown per day. See [Sibling cards](/flashcards/overview#sibling-cards).
+
+## Converting cloze deletions to input fields
+
+Enable `convertClozePatternsToInputs` in settings to render cloze deletions as text input fields rather than `[...]` placeholders. This lets you type the answer before revealing it.

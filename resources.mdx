@@ -1,0 +1,60 @@
+---
+title: "Spaced Repetition Learning Resources and Best Practices"
+description: "Curated guides and best practices to help you write better flashcards, review notes effectively, and get lasting results from spaced repetition."
+---
+
+Having a good tool is only part of the equation. Spaced repetition delivers lasting results when you apply it thoughtfully — that means writing clear, well-scoped cards and reviewing material you have genuinely understood. The guides below cover the principles behind the technique and practical advice for getting the most out of your review sessions.
+
+<AccordionGroup>
+  <Accordion title="General spaced repetition principles">
+    Spaced repetition works by exploiting the **forgetting curve** — the observed pattern that memory fades predictably over time, but is strengthened each time you successfully recall something. Reviewing an item just before you would forget it is far more effective than reviewing it repeatedly in a single sitting.
+
+    Two concepts underpin the approach:
+
+    - **Active recall** — Retrieving information from memory (rather than re-reading) forces your brain to reconstruct the knowledge, which strengthens the underlying memory trace.
+    - **Spaced intervals** — Each successful recall pushes the next review further into the future. The SM-2-OSR algorithm used by this plugin calculates that interval automatically based on your ratings.
+
+    For a deeper introduction, read these resources:
+
+    - [How to Remember Anything Forever-Ish](https://ncase.me/remember/) by Nicky Case — an illustrated, interactive explanation of spaced repetition.
+    - [Spaced Repetition for Efficient Learning](https://www.gwern.net/Spaced-repetition/) by Gwern — a thorough survey of the research and practical guidance.
+  </Accordion>
+
+  <Accordion title="Writing effective flashcards">
+    The quality of your cards determines how much you benefit from reviews. Poorly written cards are slow to review, easy to misremember, and frustrating to use over time.
+
+    Key principles from [Dr. Piotr Wozniak's 20 rules of knowledge formulation](https://supermemo.guru/wiki/20_rules_of_knowledge_formulation):
+
+    - **Atomic facts** — Each card should test exactly one idea. If a card covers two concepts, split it into two cards.
+    - **Clear, unambiguous questions** — You should be able to answer the question without guessing what is being asked. Vague questions lead to inconsistent self-ratings.
+    - **Avoid context-dependent answers** — If the correct answer only makes sense when you remember where you wrote the card, the card is too loosely defined. State enough context in the question itself.
+    - **Understand before you memorize** — Do not create cards for material you have not yet understood. Memorizing without comprehension produces fragile knowledge that does not transfer.
+
+    For a practical walkthrough, watch [PRODUCTIVELY Learning New Things Using Obsidian](https://youtu.be/DwSNZEW6jCU) by @FromSergio.
+  </Accordion>
+
+  <Accordion title="Note review best practices">
+    Note review is suited to conceptual material — ideas, arguments, and frameworks that do not compress cleanly into individual Q&A pairs. To get the most out of it:
+
+    - **Keep notes atomic** — Each note should focus on a single concept. Broad, sprawling notes are hard to meaningfully review in one session.
+    - **Link notes heavily** — Notes that connect to related ideas reinforce understanding during review and help you build a network of knowledge rather than isolated facts.
+    - **Review only what you understand** — Schedule a note for review only after you have genuinely understood the concept it covers. Reviewing half-understood material leads to shallow repetition.
+    - **Use the Feynman technique** — When reviewing a note, try to explain the concept in your own words as if teaching it to someone else. If you struggle to explain it simply, you have identified a gap to work on.
+
+    For incremental writing workflows — where notes are gradually refined through repeated review sessions — see:
+
+    - [Obsidian: inbox review with spaced repetition](https://youtu.be/zG5r7QIY_TM) by @aviskase (English)
+    - [Разгребатель инбокса заметок как у Andy Matuschak в Obsidian](https://youtu.be/CF6SSHB74cs) by @YuliyaBagriy_ru (Russian)
+
+    Andy Matuschak's approach of using a [spaced repetition system for a writing inbox](https://notes.andymatuschak.org/z7iCjRziX6V6unNWL81yc2dJicpRw2Cpp9MfQ) is a useful model: notes cycle through review until they are either developed into evergreen notes or discarded.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Flashcards overview" icon="cards-blank" href="/flashcards/overview">
+    Start creating and reviewing flashcards in your Obsidian vault.
+  </Card>
+  <Card title="Notes overview" icon="file-lines" href="/notes/overview">
+    Schedule entire notes for review using the note review queue.
+  </Card>
+</CardGroup>

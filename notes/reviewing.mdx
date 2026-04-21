@@ -1,0 +1,76 @@
+---
+title: "How to review a note and submit your recall rating"
+description: "Open a tagged note, read it, rate your recall as Easy, Good, or Hard, and let the plugin write the next due date back to the note's frontmatter."
+---
+
+Reviewing a note means reading it, judging how well you remember the material, and then rating your recall. The plugin uses that rating to calculate when to schedule the note next, writing the result directly into the note's frontmatter.
+
+## Selecting a note for review
+
+There are several ways to open a note for review:
+
+- **Standard file navigation** — open the note from the file explorer or Quick Switcher as you normally would.
+- **Double-click from the queue** — double-click any note title in the Note Review Queue sidebar.
+- **Status bar counter** — click the **Review: N note(s)** text in the status bar to open a due note directly.
+- **Command palette** — run the command **Open a note to review** (command ID: `srs-note-review-open-note`).
+
+<Warning>
+  A note won't appear in the queue until you first sync. Trigger a sync by clicking the flashcard review icon in the ribbon or clicking the status bar counter.
+</Warning>
+
+## Rating your review
+
+Once you've read the note, rate how well you recalled the material using one of three options: **Easy**, **Good**, or **Hard**.
+
+<Steps>
+  <Step title="Open the note">
+    Open the note using any of the methods above and read through it.
+  </Step>
+  <Step title="Rate your recall">
+    Access the rating options in one of two ways:
+
+    - Click the **three-dots menu** (⋯) at the top-right of the file and choose **Review: Easy**, **Review: Good**, or **Review: Hard**.
+    - **Right-click** the note title in the Note Review Queue and choose the same options from the context menu.
+  </Step>
+  <Step title="Confirm the schedule was saved">
+    The plugin writes scheduling data into the note's frontmatter. You should see the following fields added or updated:
+
+    ```yaml
+    ---
+    sr-due: 2024-07-01
+    sr-interval: 3
+    sr-ease: 269
+    ---
+    ```
+
+    - `sr-due` — the date the note is next scheduled for review
+    - `sr-interval` — the number of days until the next review
+    - `sr-ease` — the ease factor used by the scheduling algorithm
+  </Step>
+</Steps>
+
+The commands for rating are also accessible via the command palette:
+
+| Rating | Command ID              |
+| ------ | ----------------------- |
+| Easy   | `srs-note-review-easy`  |
+| Good   | `srs-note-review-good`  |
+| Hard   | `srs-note-review-hard`  |
+
+## Keyboard shortcuts
+
+You can bind hotkeys to the Easy, Good, and Hard commands to rate notes without reaching for the mouse. Go to **Settings → HotKeys**, search for "Review note", and assign shortcuts to the three rating commands.
+
+## Automatic next note
+
+If you'd rather not manually open each note after rating one, enable the `autoNextNote` setting. When enabled, the plugin automatically opens the next due note as soon as you submit a rating.
+
+You can toggle this in **Settings → Spaced Repetition → Note settings → Open next note automatically after a review**.
+
+## Ignored folders
+
+The `noteFoldersToIgnore` setting lets you specify folder paths (supports glob patterns) whose notes should be excluded from the review queue entirely. The default value ignores Excalidraw files (`**/*.excalidraw.md`).
+
+<Tip>
+  If you try to rate a note that lives in an ignored folder, you'll see a notice and the review won't be saved. Move the file out of the ignored path, or remove the folder from `noteFoldersToIgnore`, if you want it included.
+</Tip>

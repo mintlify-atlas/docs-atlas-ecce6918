@@ -1,0 +1,58 @@
+---
+title: "How to Install the Spaced Repetition Obsidian Plugin"
+description: "Install Spaced Repetition from Obsidian's community plugin browser in a few clicks, or manually copy the release files into your vault."
+---
+
+Obsidian Spaced Repetition is available through Obsidian's built-in community plugin browser, which is the easiest way to install and keep it up to date. If you are working in a restricted environment or want to pin a specific release, you can also install it manually.
+
+## Community plugin installation
+
+<Steps>
+  <Step title="Open Obsidian Settings">
+    Open the Obsidian application and click the **Settings** gear icon in the bottom-left sidebar.
+  </Step>
+  <Step title="Go to Community Plugins">
+    In the Settings panel, select **Community plugins** from the left menu. If prompted, click **Turn on community plugins** to enable third-party plugins.
+  </Step>
+  <Step title="Search for Spaced Repetition">
+    Click **Browse** and search for `Spaced Repetition`. Select the plugin by Stephen Mwangi from the results.
+  </Step>
+  <Step title="Install and enable">
+    Click **Install**, then click **Enable** once installation completes. The plugin is now active in your vault.
+  </Step>
+</Steps>
+
+## Manual installation
+
+For advanced users who need to install a specific version or work without internet access.
+
+Create the following folder inside your vault if it does not already exist:
+
+```text
+.obsidian/plugins/obsidian-spaced-repetition/
+```
+
+Then download and copy these three files from the [GitHub releases page](https://github.com/st3v3nmw/obsidian-spaced-repetition/releases) into that folder:
+
+- `main.js`
+- `manifest.json`
+- `styles.css`
+
+Once the files are in place, open Obsidian Settings, go to **Community plugins**, and enable **Spaced Repetition** from the installed plugins list.
+
+<Tip>
+  After a manual install, open `manifest.json` in the plugin folder and confirm the `"version"` field reads `1.13.9` to verify you installed the correct release.
+</Tip>
+
+## After installation
+
+With the plugin enabled, you are ready to start creating and reviewing content.
+
+<CardGroup cols={2}>
+  <Card title="Flashcards overview" icon="cards-blank" href="/flashcards/overview">
+    Learn how to write cards and organize them into decks for review.
+  </Card>
+  <Card title="Notes overview" icon="file-lines" href="/notes/overview">
+    Tag entire notes for spaced repetition alongside your flashcard decks.
+  </Card>
+</CardGroup>

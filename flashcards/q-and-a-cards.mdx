@@ -1,0 +1,104 @@
+---
+title: "Q&A flashcard formats, syntax, and separators guide"
+description: "Four Q&A formats use configurable separator characters. Basic formats create one card per flashcard; bidirectional formats produce two sibling cards each."
+---
+
+Q&A flashcards are ones where the flashcard text contains both the question and the answer, separated by a special character sequence. Four formats are available, covering single-line and multi-line content as well as basic (one-directional) and bidirectional variants.
+
+<Note>
+  Cards must be assigned to a deck before they appear in your review queue. Use an Obsidian tag such as `#flashcards`, or enable folder-based decks in settings. See [Decks](/flashcards/decks) for details.
+</Note>
+
+## Single-line basic
+
+The prompt and the answer are placed on one line, separated by `::` (configurable — see [Configuring separators](#configuring-separators)).
+
+```markdown
+the question goes on this side::answer goes here!
+```
+
+This produces one card. During review, everything before `::` is the front; everything after is the back.
+
+## Single-line bidirectional
+
+Two cards are created from a single line. The two parts are separated by `:::` (configurable).
+
+```markdown
+info 1:::info 2
+```
+
+**Card 1** — Front: `info 1` / Back: `info 2`
+
+**Card 2** — Front: `info 2` / Back: `info 1`
+
+These two cards are sibling cards. When **Bury sibling cards until the next day** is enabled, only one of them is shown per day. See [Sibling cards](/flashcards/overview#sibling-cards).
+
+## Multi-line basic
+
+The front and back are separated by a `?` on its own line (configurable). Both sides can span multiple lines as long as they each touch the separator directly — no blank lines between the content and the `?`.
+
+```markdown
+As per the definition
+of "multiline" the prompt
+can be on multiple lines
+?
+same goes for
+the answer
+```
+
+This produces one card. The front is everything above `?`; the back is everything below it.
+
+## Multi-line bidirectional
+
+Two cards are created from a multi-line block. The separator is `??` on its own line (configurable).
+
+```markdown
+info 1A
+info 1B
+info 1C
+??
+info 2A
+info 2B
+```
+
+**Card 1** — Front: `info 1A / info 1B / info 1C` / Back: `info 2A / info 2B`
+
+**Card 2** — Front: `info 2A / info 2B` / Back: `info 1A / info 1B / info 1C`
+
+These two cards are sibling cards. See [Sibling cards](/flashcards/overview#sibling-cards).
+
+## Configuring separators
+
+All four separators can be changed in the plugin settings. The corresponding setting keys are:
+
+| Setting | Default | Card type |
+| --- | --- | --- |
+| `singleLineCardSeparator` | `::` | Single-line basic |
+| `singleLineReversedCardSeparator` | `:::` | Single-line bidirectional |
+| `multilineCardSeparator` | `?` | Multi-line basic |
+| `multilineReversedCardSeparator` | `??` | Multi-line bidirectional |
+
+<Warning>
+  If you change a separator, you must manually update all existing flashcards that use the old separator.
+</Warning>
+
+## Cards with blank lines
+
+By default, a blank line marks the end of a multi-line flashcard, which means blank lines cannot appear inside the card text. This is a common requirement when the answer contains a Markdown table (Obsidian requires a blank line before a table to render it correctly).
+
+To support blank lines inside cards, change the **Characters denoting the end of clozes and multiline flashcards** setting (`multilineCardEndMarker`) from empty to a custom string such as `+++`, then place that string on its own line after the last line of your flashcard:
+
+```markdown
+What are the planets in order?
+?
+
+| # | Planet  |
+|---|---------|
+| 1 | Mercury |
+| 2 | Venus   |
++++
+```
+
+<Warning>
+  After changing `multilineCardEndMarker`, all existing multi-line flashcards must be manually updated to use the new end marker. Blank lines are only supported on the answer side of a multi-line flashcard, not the question side.
+</Warning>

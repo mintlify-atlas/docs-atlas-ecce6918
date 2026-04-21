@@ -1,0 +1,88 @@
+---
+title: "Organizing Obsidian flashcards into decks and sub-decks"
+description: "Use tags or folders to assign cards to decks. Nest tags to create sub-decks, split one file across multiple decks, or apply tags to individual cards only."
+---
+
+Decks are how the plugin groups flashcards for review. Every flashcard must belong to at least one deck before it appears in a review session. The plugin offers two ways to define decks: Obsidian tags and folder structure.
+
+## Using tags
+
+The default approach is to tag your notes with a flashcard tag. The default tag is `#flashcards`, configurable via the `flashcardTags` setting.
+
+<Steps>
+  <Step title="Set your flashcard tag">
+    Open plugin settings and confirm (or change) the value of **Flashcard tags**. The default is `#flashcards`.
+  </Step>
+  <Step title="Tag your note">
+    Add the tag anywhere in your note. All cards that follow the tag in the file are placed into that deck.
+  </Step>
+</Steps>
+
+### Sub-decks with hierarchical tags
+
+Nested tags create a deck hierarchy automatically. The tag `#flashcards` matches all notes tagged with it and any nested variants such as `#flashcards/science` or `#flashcards/science/physics`.
+
+### Multiple decks within a single file
+
+A single file can supply cards to several different decks. A tag applies to all subsequent cards in the file until a new tag appears:
+
+```markdown
+#flashcards/deckA
+Question1 (in deckA)::Answer1
+Question2 (also in deckA)::Answer2
+Question3 (also in deckA)::Answer3
+
+#flashcards/deckB
+Question4 (in deckB)::Answer4
+Question5 (also in deckB)::Answer5
+
+#flashcards/deckC
+Question6 (in deckC)::Answer6
+```
+
+### Placing one card in multiple decks
+
+If a card's content is relevant to more than one deck, list multiple tags on the same line before the card:
+
+```markdown
+#flashcards/language/words #flashcards/trivia #flashcards/learned-from-tv
+A group of cats is called a::clowder
+```
+
+All tags must be on the same line, separated by spaces.
+
+### Question-specific tags
+
+A tag placed at the start of the first line of a card applies only to that card, not to the cards that follow it:
+
+```markdown
+#flashcards/deckA
+Question1 (in deckA)::Answer1
+Question2 (also in deckA)::Answer2
+
+#flashcards/deckB Question4 (in deckB)::Answer4
+
+Question6 (in deckA)::Answer6
+```
+
+Here `Question4` is in `deckB` only. `Question6` remains in `deckA` because the `deckB` tag was question-specific.
+
+## Using folders
+
+As an alternative to tags, the plugin can derive decks directly from your vault's folder structure. Enable this with the `convertFoldersToDecks` setting.
+
+When active, the plugin searches for folders that contain flashcards and uses their paths to build a deck hierarchy:
+
+```
+Folder/sub-folder/sub-sub-folder  ⟺  Deck/sub-deck/sub-sub-deck
+```
+
+<Note>
+  Folder-based decks and tag-based decks are mutually exclusive. When `convertFoldersToDecks` is enabled, tags are not used for deck assignment.
+</Note>
+
+## Deck hierarchy during review
+
+Regardless of whether you use tags or folders, the deck browser displays a tree of your decks and sub-decks. Selecting a parent deck for review automatically includes all cards in its sub-decks.
+
+For example, clicking a top-level `course` deck will include cards from `course/aws` and `course/aws/developer-associate` as well.

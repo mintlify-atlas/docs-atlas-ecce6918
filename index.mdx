@@ -1,97 +1,67 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Obsidian Spaced Repetition: Fight the Forgetting Curve"
+description: "Review flashcards and entire notes inside Obsidian using proven spaced repetition scheduling. Free, open-source plugin with SM-2 algorithm support."
 ---
 
-## Setting up
+Obsidian Spaced Repetition is a plugin for [Obsidian](https://obsidian.md) that helps you remember what you learn by scheduling reviews at the optimal time. Whether you're studying vocabulary, medical concepts, or entire research notes, the plugin brings battle-tested spaced repetition directly into your knowledge base.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Install the plugin" icon="download" href="/installation">
+    Get up and running in minutes from the Obsidian community plugin browser.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Create flashcards" icon="cards-blank" href="/flashcards/overview">
+    Learn how to write Q&A cards, cloze deletions, and bidirectional cards.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Review notes" icon="file-lines" href="/notes/overview">
+    Tag entire notes for spaced repetition review alongside your flashcards.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Configure settings" icon="gear" href="/configuration/settings">
+    Customize card separators, algorithms, scheduling, and UI preferences.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## How it works
 
-Everything you need to create world-class documentation.
+Obsidian Spaced Repetition uses the SM-2-OSR algorithm — a variant of the algorithm used by Anki — to determine when each card or note should next appear for review. After each session, you rate your recall as **Easy**, **Good**, or **Hard**, and the algorithm schedules the next review accordingly. Cards you find difficult come back sooner; cards you know well are spaced further apart.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+<Steps>
+  <Step title="Install the plugin">
+    Search for **Spaced Repetition** in Obsidian's community plugin browser and enable it.
+  </Step>
+  <Step title="Tag a note as a deck">
+    Add `#flashcards` anywhere in a note to mark it as a flashcard deck.
+  </Step>
+  <Step title="Write your first card">
+    Type `Question::Answer` on a single line — the `::` separator creates a basic Q&A card.
+  </Step>
+  <Step title="Start reviewing">
+    Open the command palette and run **Review flashcards from all notes** to begin your first session.
+  </Step>
+</Steps>
 
-## Need inspiration?
+## Key features
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Multiple card types" icon="layer-group" href="/flashcards/q-and-a-cards">
+    Single-line, multi-line, bidirectional, and cloze deletion cards — all in plain Markdown.
+  </Card>
+  <Card title="Deck organization" icon="folder-tree" href="/flashcards/decks">
+    Organize cards into hierarchical decks using Obsidian tags or folder structure.
+  </Card>
+  <Card title="Note-level review" icon="note-sticky" href="/notes/overview">
+    Schedule entire notes for review — ideal for conceptual material not suited to flashcards.
+  </Card>
+  <Card title="Statistics" icon="chart-bar" href="/flashcards/statistics">
+    Track your review history and forecast upcoming workload with built-in charts.
+  </Card>
+  <Card title="Cram mode" icon="bolt" href="/flashcards/reviewing">
+    Review any deck immediately, ignoring the schedule — great for exam preparation.
+  </Card>
+  <Card title="Algorithm details" icon="brain" href="/configuration/algorithms">
+    Understand the SM-2-OSR scheduling algorithm and tune its parameters.
+  </Card>
+</CardGroup>
+
+<Tip>
+  New to spaced repetition? Check out the [Resources](/resources) page for guides on how to write effective flashcards and get the most out of your review sessions.
+</Tip>

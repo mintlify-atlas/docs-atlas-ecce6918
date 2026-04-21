@@ -1,0 +1,102 @@
+---
+title: "Reviewing flashcards with scheduled review and cram mode"
+description: "Scheduled review shows only new and due cards; cram mode shows all cards. Rate cards as Easy, Good, Hard, or Again and use keyboard shortcuts for speed."
+---
+
+A core part of spaced repetition is being shown the front of a card and recalling what is on the back. The plugin provides two modes for this: **review** (schedule-driven) and **cram** (unrestricted). Both modes share the same card interface but differ in which cards are shown.
+
+## Review mode vs cram mode
+
+<Tabs>
+  <Tab title="Review mode">
+    The plugin shows only **new cards** (never reviewed before) and **due cards** (those the scheduling algorithm has decided it is time to revisit). Cards reviewed recently are not shown again until their next scheduled date.
+
+    After each card is rated, a scheduling comment is written back into the note:
+
+    ```markdown
+    <!--SR:!2021-08-20,13,290-->
+    ```
+
+    This stores the next review date, interval, and ease factor. Wrapping it in an HTML comment keeps it invisible in Obsidian's preview and reading views. For single-line cards you can choose in settings whether this comment goes on the same line as the card or on a new line — same-line placement avoids breaking list formatting.
+  </Tab>
+  <Tab title="Cram mode">
+    Every card in the selected deck or note is shown, regardless of its scheduled date. Cramming does not update the review schedule, making it useful for last-minute study or for exploring a deck without affecting statistics.
+  </Tab>
+</Tabs>
+
+## Starting a review session
+
+Use the Obsidian command palette or the ribbon icon to launch a session. The available commands are:
+
+| Command | Scope |
+| --- | --- |
+| Review flashcards (via the ribbon icon) | All decks |
+| `Spaced Repetition: Cram flashcards in this note` | Cards in the current note |
+| `Spaced Repetition: Select a deck to cram` | A single deck and its sub-decks |
+
+When you open the deck browser, clicking a deck name reviews that deck and all of its sub-decks.
+
+## Rating cards
+
+After revealing a card's answer, choose one of four ratings. The rating adjusts the card's ease factor and next review interval:
+
+| Rating | Effect |
+| --- | --- |
+| **Easy** | Significantly increases the next interval. Ease factor goes up. |
+| **Good** | Increases the interval at the standard rate. |
+| **Hard** | Reduces the interval. Ease factor decreases. |
+| **Again** | Sets the interval to 0 days (shown again next session) and decreases ease. Similar to Anki's Again. |
+
+<Tip>
+  Enable **Show interval in review buttons** in settings to see the calculated next interval on each rating button before you choose.
+</Tip>
+
+## Keyboard shortcuts
+
+Built-in keyboard shortcuts are available during review sessions. To use custom hotkeys assigned via Obsidian's hotkey settings, enable `useCustomHotkeys` in plugin settings.
+
+| Key | Action |
+| --- | --- |
+| `Space` / `Enter` | Show answer |
+| `0` | Reset card (same effect as Again) |
+| `1` | Rate Hard |
+| `2` | Rate Good |
+| `3` | Rate Easy |
+| `S` | Skip card without rating |
+
+When `useCustomHotkeys` is enabled, the plugin exposes named commands — `srs-card-review-again`, `srs-card-review-hard`, `srs-card-review-good`, `srs-card-review-easy` — that you can bind to any key combination in Obsidian's **Settings → Hotkeys**.
+
+## Card context
+
+If the note containing a flashcard has headings, the review modal displays a breadcrumb showing the card's location within the heading hierarchy.
+
+For example, a card under `# Trivia > ## Capitals > ### Africa` shows that path as a title above the card front. Context display can be toggled with the **Show context in cards** setting.
+
+## Skipping and postponing cards
+
+- Press `S` during review to skip a card. The card is not rated and returns to the queue.
+- When **Bury sibling cards until the next day** is enabled, reviewing one card from a sibling set automatically postpones the remaining siblings until the following day.
+
+Additionally, the review toolbar includes:
+
+| Button | Action |
+| --- | --- |
+| Edit | Open the source note to edit the flashcard text |
+| Reset | Reset the card's interval to 1 day and ease to the default value |
+| Info | Show the current scheduling information for the card |
+| Skip | Skip the card without reviewing |
+
+## Flashcard display settings
+
+If the review modal appears too small (common on mobile), adjust the following settings:
+
+| Setting | Default |
+| --- | --- |
+| `flashcardHeightPercentage` | 60% |
+| `flashcardWidthPercentage` | 60% |
+| `flashcardHeightPercentageMobile` | 100% |
+| `flashcardWidthPercentageMobile` | 100% |
+
+<Tip>
+  On mobile, set both height and width percentage to 100% to maximise the review modal.
+</Tip>

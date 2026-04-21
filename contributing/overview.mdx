@@ -1,0 +1,89 @@
+---
+title: "How to contribute to the Obsidian Spaced Repetition plugin"
+description: "Learn how to report bugs, request features, contribute code, translate the plugin, and support the maintainers of Obsidian Spaced Repetition."
+---
+
+Contributions of every kind are welcome — whether you've spotted a bug, have an idea for a new feature, want to improve the codebase, or just want to ask a question. This page explains how to get involved.
+
+## Bug reports and feature requests
+
+Before opening a new issue, check the [roadmap](https://github.com/st3v3nmw/obsidian-spaced-repetition/projects/2/) to see whether your request is already planned.
+
+- **Issues** — Report bugs and request features on the [GitHub Issues](https://github.com/st3v3nmw/obsidian-spaced-repetition/issues/) tracker.
+- **Discussions** — Ask questions, share feedback, and join general conversation in [GitHub Discussions](https://github.com/st3v3nmw/obsidian-spaced-repetition/discussions/).
+- **Roadmap** — The [project roadmap](https://github.com/st3v3nmw/obsidian-spaced-repetition/projects/2/) tracks upcoming features and fixes.
+
+## Code contributions
+
+The source repository is at [https://github.com/st3v3nmw/obsidian-spaced-repetition](https://github.com/st3v3nmw/obsidian-spaced-repetition). The general workflow is:
+
+<Steps>
+  <Step title="Fork and clone the repository">
+    Fork the repo on GitHub, then clone your fork locally.
+  </Step>
+  <Step title="Make your changes">
+    Run `pnpm dev` to watch for changes and rebuild the plugin automatically. For UI changes, all modifications should go in the `src/ui/` folder.
+
+    You can create symbolic links between the build output and your Obsidian vault to test changes live:
+
+    ```bash
+    # Remove existing plugin files from your vault
+    rm ~/notes/.obsidian/plugins/obsidian-spaced-repetition/main.js \
+       ~/notes/.obsidian/plugins/obsidian-spaced-repetition/manifest.json \
+       ~/notes/.obsidian/plugins/obsidian-spaced-repetition/styles.css
+
+    # Symlink the build output (use absolute paths)
+    ln -s /path/to/obsidian-spaced-repetition/build/main.js \
+          ~/notes/.obsidian/plugins/obsidian-spaced-repetition
+    ln -s /path/to/obsidian-spaced-repetition/manifest.json \
+          ~/notes/.obsidian/plugins/obsidian-spaced-repetition
+    ln -s /path/to/obsidian-spaced-repetition/styles.css \
+          ~/notes/.obsidian/plugins/obsidian-spaced-repetition
+    ```
+
+    This pairs well with the [Hot Reload plugin](https://github.com/pjeby/hot-reload).
+  </Step>
+  <Step title="Write tests">
+    If your change involves business logic that is decoupled from Obsidian APIs, add unit tests. Tests live in the `tests/` directory and use [Jest](https://jestjs.io/).
+
+    ```bash
+    pnpm test
+    ```
+  </Step>
+  <Step title="Run pre-commit checks">
+    Before pushing, run the linter and formatter:
+
+    ```bash
+    pnpm lint
+    pnpm format
+    ```
+  </Step>
+  <Step title="Open a pull request">
+    Push your branch and open a pull request against the `main` branch. Document any user-facing changes such as new features or UI updates.
+  </Step>
+</Steps>
+
+<Note>
+  For UI changes, test your work across all supported layouts: desktop, mobile portrait, mobile landscape, tablet portrait, tablet landscape — with and without tab view enabled.
+</Note>
+
+## Support the project
+
+If you find the plugin useful, consider supporting the people who maintain it.
+
+- **Stephen Mwangi** (owner) — [Support on Ko-fi](https://ko-fi.com/M4M44DEN6)
+- **Kyle Klus** (maintainer) — [GitHub profile](https://github.com/KyleKlus)
+
+---
+
+<CardGroup cols={3}>
+  <Card title="GitHub Issues" icon="circle-dot" href="https://github.com/st3v3nmw/obsidian-spaced-repetition/issues">
+    Report a bug or request a new feature.
+  </Card>
+  <Card title="GitHub Discussions" icon="messages-square" href="https://github.com/st3v3nmw/obsidian-spaced-repetition/discussions">
+    Ask questions and join the community conversation.
+  </Card>
+  <Card title="Translating" icon="languages" href="/contributing/translating">
+    Help translate the plugin into your language.
+  </Card>
+</CardGroup>

@@ -1,0 +1,91 @@
+---
+title: "Understanding flashcard types and card structure in SR"
+description: "Flashcards live in standard markdown files. Learn about Q&A and cloze card types, sibling cards, RTL support, and how to delete or ignore cards."
+---
+
+Flashcards are defined within standard Obsidian markdown files. A file containing flashcards must identify the [deck](/flashcards/decks) (or decks) into which those flashcards are placed, but the file does not need to be tagged as a note for review — flashcard files and note-review files are independent.
+
+## Two types of flashcards
+
+<CardGroup cols={2}>
+  <Card title="Q&A cards" icon="circle-question" href="/flashcards/q-and-a-cards">
+    The flashcard text contains both a question and an answer. Four formats are supported: single-line basic, single-line bidirectional, multi-line basic, and multi-line bidirectional.
+  </Card>
+  <Card title="Cloze cards" icon="eye-slash" href="/flashcards/cloze-cards">
+    The flashcard text identifies one or more words or phrases to hide. Each hidden portion is called a cloze deletion. The full text is shown once the answer is revealed.
+  </Card>
+</CardGroup>
+
+## Flashcard text vs cards
+
+The term *flashcard text* refers to the raw text in your note that defines a card (or a set of related cards). A single piece of flashcard text can produce one card or several, depending on the type used.
+
+| Flashcard type | Cards defined |
+| --- | --- |
+| [Single-line basic](/flashcards/q-and-a-cards#single-line-basic) | One card — the separator defines the front and back. |
+| [Single-line bidirectional](/flashcards/q-and-a-cards#single-line-bidirectional) | Two cards — each side becomes the front in turn. |
+| [Multi-line basic](/flashcards/q-and-a-cards#multi-line-basic) | One card — the separator defines the front and back across multiple lines. |
+| [Multi-line bidirectional](/flashcards/q-and-a-cards#multi-line-bidirectional) | Two cards — each side becomes the front in turn. |
+| [Cloze](/flashcards/cloze-cards) | One card per cloze deletion in the text. |
+
+## Sibling cards
+
+When a single piece of flashcard text produces more than one card, those cards are called *sibling cards*.
+
+The plugin includes a dedicated scheduling option for siblings. When **Bury sibling cards until the next day** is enabled in settings, only one sibling card from a given flashcard text is shown per day. This prevents you from inadvertently memorising the answer to one sibling by having just reviewed another.
+
+## Blank lines in cards
+
+By default, a blank line signals the end of a multi-line or cloze flashcard. This means blank lines cannot appear inside the card text itself.
+
+<Note>
+  To include blank lines within a card — for example, when the answer contains a Markdown table — change the **Characters denoting the end of clozes and multiline flashcards** setting (e.g. to `+++`) and add that sequence as a terminating line after your card text. After changing this setting you must manually update any existing flashcards. See the [Q&A cards](/flashcards/q-and-a-cards#cards-with-blank-lines) page for a full walkthrough.
+</Note>
+
+## RTL support
+
+The plugin supports right-to-left languages such as Arabic, Hebrew, and Persian (Farsi) in two ways.
+
+- **All cards in RTL:** Enable the global Obsidian option **Editor → Right-to-left (RTL)**.
+- **RTL per note:** Add a `direction` field to the note's frontmatter:
+
+```markdown
+---
+direction: rtl
+---
+```
+
+This is the same frontmatter field used by the Obsidian RTL Support plugin. Mixed-direction cards within a single note are not currently supported.
+
+## Card maintenance
+
+### Deleting cards
+
+To delete a card, remove the scheduling comment (the `<!--SR:…-->` HTML comment appended after review) together with the flashcard text itself.
+
+### Ignoring cards
+
+To exclude a card from your review queue without deleting it, wrap the card text in an HTML comment:
+
+```markdown
+<!--Card text <!--SR:2021-08-20,13,290--> -->
+```
+
+Remove the outer comment whenever you want the card to reappear in your queue.
+
+---
+
+<CardGroup cols={2}>
+  <Card title="Q&A cards" icon="circle-question" href="/flashcards/q-and-a-cards">
+    Single-line and multi-line formats with separators.
+  </Card>
+  <Card title="Cloze cards" icon="eye-slash" href="/flashcards/cloze-cards">
+    Highlight, bold, curly-brace, and custom cloze patterns.
+  </Card>
+  <Card title="Decks" icon="layer-group" href="/flashcards/decks">
+    Organise cards with tags or folders.
+  </Card>
+  <Card title="Reviewing" icon="rotate" href="/flashcards/reviewing">
+    Review mode, cram mode, and keyboard shortcuts.
+  </Card>
+</CardGroup>

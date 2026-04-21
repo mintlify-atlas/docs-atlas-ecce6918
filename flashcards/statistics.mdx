@@ -1,0 +1,37 @@
+---
+title: "Tracking flashcard progress with the statistics panel"
+description: "View upcoming due cards, interval spread, ease distribution, and a new/young/mature card breakdown to monitor progress and plan your review sessions."
+---
+
+The plugin includes a statistics panel that gives you a quantitative view of your flashcard library and review history. Use it to understand how your cards are distributed, spot ease imbalances, and anticipate how many cards you will need to review on future days.
+
+## Accessing statistics
+
+Open Obsidian **Settings**, navigate to the plugin's settings page, and scroll to the **Statistics** section. The charts are rendered directly inside the settings panel.
+
+## What is shown
+
+<AccordionGroup>
+  <Accordion title="Forecast" defaultOpen={true}>
+    A chart showing the number of cards due for review on each upcoming day. Use this to identify heavy review days ahead of time and adjust your study pace accordingly.
+  </Accordion>
+  <Accordion title="Intervals">
+    A distribution of the current review intervals across all cards — that is, the number of days until each card is shown again. A healthy deck tends to have a wide spread of intervals, indicating that cards are progressing through the spaced repetition schedule.
+  </Accordion>
+  <Accordion title="Eases">
+    A distribution of ease factors across all cards. Ease is a multiplier that controls how quickly an interval grows after a correct review. Cards with very low ease may benefit from extra attention; cards with very high ease are well-known and reviewed infrequently.
+  </Accordion>
+  <Accordion title="Card types">
+    A breakdown of cards by maturity:
+
+    | Type | Definition |
+    | --- | --- |
+    | **New** | Cards that have never been reviewed. |
+    | **Young** | Cards that have been reviewed but have an interval under one month. |
+    | **Mature** | Cards with an interval greater than one month. |
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Check the Forecast chart before a study session to see whether you have a backlog building up over the next few days. If the bar for tomorrow is unusually large, consider reviewing a few extra cards today to smooth out the load.
+</Tip>

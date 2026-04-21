@@ -1,0 +1,46 @@
+---
+title: "What is Obsidian Spaced Repetition? Plugin Overview"
+description: "Obsidian Spaced Repetition schedules flashcard and note reviews using the SM-2-OSR algorithm so you retain knowledge with less effort."
+---
+
+Obsidian Spaced Repetition is a free, open-source plugin for [Obsidian](https://obsidian.md) that helps you retain what you learn by scheduling reviews at the moment you are most likely to forget. Instead of re-reading notes at random, the plugin uses the SM-2-OSR algorithm — a proven scheduling approach — to bring each card or note back at precisely the right interval, so your study time goes further.
+
+## Core features
+
+The plugin offers two complementary review modes:
+
+- **Flashcard review** — Write Q&A cards, bidirectional cards, and cloze deletions directly in your Markdown notes. Cards are organized into decks via Obsidian tags or folder structure and reviewed through a focused card-by-card interface.
+- **Note review** — Tag entire notes for spaced repetition. Useful for conceptual material that does not break down neatly into individual cards, such as essays, summaries, or research notes.
+
+After each review you rate your recall as **Easy**, **Good**, or **Hard**. The SM-2-OSR algorithm uses that rating to calculate the next review date: items you find difficult return sooner, while items you know well are spaced progressively further apart.
+
+<CardGroup cols={2}>
+  <Card title="Install the plugin" icon="download" href="/installation">
+    Get up and running from Obsidian's community plugin browser in a few clicks.
+  </Card>
+  <Card title="Flashcards overview" icon="cards-blank" href="/flashcards/overview">
+    Create Q&A cards, cloze deletions, and bidirectional cards in plain Markdown.
+  </Card>
+  <Card title="Notes overview" icon="file-lines" href="/notes/overview">
+    Tag whole notes for scheduled review alongside your flashcard decks.
+  </Card>
+  <Card title="Settings" icon="gear" href="/configuration/settings">
+    Customize separators, scheduling parameters, and interface preferences.
+  </Card>
+</CardGroup>
+
+## What you can do
+
+- Create **single-line cards** with `Question::Answer` or reversible cards with `Question:::Answer`
+- Create **multi-line cards** separated by `?` or `??` for longer question-and-answer pairs
+- Create **cloze deletion cards** using `==highlighted text==`, `**bold text**`, or `{{curly braces}}`
+- Organize cards into **hierarchical decks** using Obsidian tags (e.g. `#flashcards/science/physics`) or folder structure
+- Review cards with **rich content** including images, audio, video, LaTeX, and syntax-highlighted code blocks
+- Use **cram mode** to review any deck immediately, ignoring the schedule
+- Tag notes with `#review` and schedule **entire notes** for periodic recall
+- Track progress with **built-in statistics** showing review history and upcoming workload
+- Run the plugin on both **desktop and mobile** — it is not desktop-only
+
+<Note>
+  Have a question or want to discuss how others use the plugin? Visit the [GitHub discussions](https://github.com/st3v3nmw/obsidian-spaced-repetition/discussions/) for Q&A help, feedback, and community conversation.
+</Note>

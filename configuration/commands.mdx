@@ -1,0 +1,73 @@
+---
+title: "All plugin commands and keyboard shortcut bindings"
+description: "All commands registered by Obsidian Spaced Repetition, their IDs, what they do, and how to assign custom keyboard shortcuts for card review."
+---
+
+Every action the plugin exposes is available as an Obsidian command. Open the command palette with `Ctrl+P` (or `Cmd+P` on Mac) and search for "Spaced Repetition" to see and run any command. Commands can also be bound to keyboard shortcuts via **Settings → Hotkeys**.
+
+## Flashcard commands
+
+These commands open the flashcard review modal for all notes or for the currently open note.
+
+| Command ID | Name | Description |
+|------------|------|-------------|
+| `srs-review-flashcards` | Review flashcards from all notes | Opens the deck browser and begins a standard spaced repetition review session across all flashcard decks. |
+| `srs-cram-flashcards` | Cram all flashcards | Opens the deck browser in cram mode, showing all cards regardless of their due date. |
+| `srs-review-flashcards-in-note` | Review flashcards in this note | Starts a review session scoped to the cards in the currently active note. Requires an open Markdown file. |
+| `srs-cram-flashcards-in-note` | Cram flashcards in this note | Starts a cram session scoped to the cards in the currently active note. Requires an open Markdown file. |
+
+## Note review commands
+
+These commands interact with the whole-note review queue. Notes must be tagged with a tag from `tagsToReview` (default `#review`) to appear in the queue.
+
+| Command ID | Name | Description |
+|------------|------|-------------|
+| `srs-note-review-open-note` | Open a note to review | Triggers a vault sync and opens the next due note for review in a modal. |
+| `srs-note-review-easy` | Review note as Easy | Marks the currently open note as Easy and advances it on the SM-2-OSR schedule. |
+| `srs-note-review-good` | Review note as Good | Marks the currently open note as Good and advances it on the SM-2-OSR schedule. |
+| `srs-note-review-hard` | Review note as Hard | Marks the currently open note as Hard and shortens its next interval. |
+
+## Queue and sidebar
+
+| Command ID | Name | Description |
+|------------|------|-------------|
+| `srs-open-review-queue-view` | Open Notes Review Queue in sidebar | Opens the Notes Review Queue panel in the Obsidian sidebar. Equivalent to clicking the ribbon icon. |
+
+## Card review hotkeys
+
+The following commands are only registered when the `useCustomHotkeys` setting is enabled. They fire while the flashcard modal is in focus and the answer side is visible (or the front side, for show-answer and skip).
+
+<Note>
+  These commands are **not available on mobile** because Obsidian does not emit keyboard events from the hardware keyboard during flashcard review on iOS and Android.
+</Note>
+
+| Command ID | Name | When available |
+|------------|------|----------------|
+| `srs-card-review-again` | Review card as Again | Card back is showing |
+| `srs-card-review-hard` | Review card as Hard | Card back is showing |
+| `srs-card-review-good` | Review card as Good | Card back is showing |
+| `srs-card-review-easy` | Review card as Easy | Card back is showing |
+| `srs-card-review-show-answer` | Show answer | Card front is showing |
+| `srs-card-review-skip` | Skip current card | Card front or back is showing |
+| `srs-card-review-reset` | Reset card progress | Card back is showing |
+
+## Assigning keyboard shortcuts
+
+<Steps>
+  <Step title="Open Hotkeys settings">
+    In Obsidian, go to **Settings → Hotkeys**.
+  </Step>
+  <Step title="Search for the command">
+    Type the command name (e.g., `Review flashcards from all notes`) in the search box at the top of the Hotkeys page.
+  </Step>
+  <Step title="Add a shortcut">
+    Click the `+` button to the right of the command, then press the key combination you want to assign. Obsidian will warn you if the shortcut conflicts with an existing binding.
+  </Step>
+  <Step title="Enable custom hotkeys for card review (if needed)">
+    The card review commands (`srs-card-review-*`) only appear in the Hotkeys list when `useCustomHotkeys` is set to `true` in the plugin settings. Enable that setting first, then return to Hotkeys to assign them.
+  </Step>
+</Steps>
+
+<Tip>
+  The `srs-note-review-easy`, `srs-note-review-good`, and `srs-note-review-hard` commands work on any open Markdown note and are useful to bind to single-key shortcuts for rapid note review without opening a modal.
+</Tip>

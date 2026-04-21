@@ -1,0 +1,87 @@
+{
+  "projectType": "general",
+  "projectName": "Obsidian Spaced Repetition",
+  "projectDescription": "An Obsidian plugin that fights the forgetting curve by scheduling flashcard and note reviews using spaced repetition algorithms.",
+  "theme": "almond",
+  "primaryColor": "#4a4a4a",
+  "lightColor": "#b7b7b7",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "resources"
+            ]
+          },
+          {
+            "group": "Flashcards",
+            "pages": [
+              "flashcards/overview",
+              "flashcards/q-and-a-cards",
+              "flashcards/cloze-cards",
+              "flashcards/decks",
+              "flashcards/reviewing",
+              "flashcards/statistics"
+            ]
+          },
+          {
+            "group": "Note Review",
+            "pages": [
+              "notes/overview",
+              "notes/reviewing"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/commands",
+              "configuration/data-storage",
+              "configuration/algorithms"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/translating"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Flashcard review with spaced repetition scheduling (SM-2-OSR algorithm)",
+    "Multiple flashcard types: single-line, multi-line, bidirectional, and cloze",
+    "Deck organization via Obsidian tags or folder structure",
+    "Whole-note review with scheduling based on comprehension rating",
+    "Note Review Queue sidebar with due date tracking",
+    "Rich media support in flashcards (images, LaTeX, code, audio, video)",
+    "Cram mode for unscheduled review of all cards",
+    "Statistics dashboard with review history charts",
+    "RTL language support (Arabic, Hebrew, Persian)",
+    "Translations in 15+ languages"
+  ],
+  "publicApiSurface": [
+    "Command: srs-review-flashcards (Review flashcards from all notes)",
+    "Command: srs-cram-flashcards (Cram all flashcards)",
+    "Command: srs-review-flashcards-in-note (Review flashcards in current note)",
+    "Command: srs-cram-flashcards-in-note (Cram flashcards in current note)",
+    "Command: srs-note-review-open-note (Open a note for review)",
+    "Command: srs-note-review-easy/good/hard (Rate current note)",
+    "Command: srs-open-review-queue-view (Open Notes Review Queue in sidebar)",
+    "Command: srs-card-review-again/hard/good/easy/show-answer/skip/reset (Card review hotkeys)",
+    "Flashcard tag syntax: #flashcards (configurable)",
+    "Note review tag syntax: #review (configurable)",
+    "Single-line card separator: :: (configurable)",
+    "Multi-line card separator: ? (configurable)",
+    "Cloze patterns: ==highlight==, **bold**, {{curly braces}}"
+  ]
+}

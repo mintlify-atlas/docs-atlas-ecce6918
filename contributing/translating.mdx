@@ -1,0 +1,100 @@
+---
+title: "Translating the Obsidian Spaced Repetition plugin UI"
+description: "Learn how to add or improve translations for the Obsidian Spaced Repetition plugin UI by contributing locale files to the repository."
+---
+
+The Obsidian Spaced Repetition plugin UI has been translated into 15+ languages by community contributors. If your language is missing or a translation could be improved, a pull request is always welcome.
+
+## Supported languages
+
+The following languages are currently available:
+
+- Arabic / العربية
+- Chinese (Simplified) / 简体中文
+- Chinese (Traditional) / 繁體中文
+- Czech / čeština
+- Dutch / Nederlands
+- French / français
+- German / Deutsch
+- Italian / Italiano
+- Japanese / 日本語
+- Korean / 한국어
+- Polish / Polski
+- Portuguese (Brazil) / Português do Brasil
+- Russian / русский
+- Spanish / Español
+- Turkish / Türkçe
+
+<Tip>
+  If your language is already in the list, you can still help by improving existing translations. Just edit the relevant locale file and open a pull request.
+</Tip>
+
+## How to translate
+
+<Steps>
+  <Step title="Fork the repository">
+    Fork the repository at [https://github.com/st3v3nmw/obsidian-spaced-repetition](https://github.com/st3v3nmw/obsidian-spaced-repetition) on GitHub, then clone your fork locally.
+  </Step>
+  <Step title="Create a locale file">
+    Locale files live in `src/lang/locale/`. Copy `en.ts` to a new file named after your language's [IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) — for example, `sw.ts` for Swahili or `fr.ts` for French.
+
+    <Note>
+      IETF language tag examples: `en` for English, `fr` for French, `zh-cn` for Chinese (Simplified), `pt-br` for Portuguese (Brazil).
+    </Note>
+  </Step>
+  <Step title="Translate each string">
+    Replace the English strings on the right-hand side of each key with your translations. Leave the key names (left side) unchanged.
+
+    Only translate the plain text values. Do **not** translate anything inside `${}` — those are variable placeholders replaced at runtime.
+  </Step>
+  <Step title="Open a pull request">
+    Push your branch and open a pull request against the `main` branch.
+  </Step>
+</Steps>
+
+## Locale file format
+
+Each locale file exports a typed object that implements the `IBaseLocale` interface. Here is an excerpt from `en.ts` showing the structure:
+
+```typescript
+// English
+
+import { IBaseLocale } from "src/lang/base-locale";
+
+const en: IBaseLocale = {
+    // flashcard-modal.tsx
+    CRAM_MODE: "Cram Mode",
+    REVIEW_MODE: "Review Mode",
+    DECKS: "Decks",
+    DUE_CARDS: "Due Cards",
+    HARD: "Hard",
+    GOOD: "Good",
+    EASY: "Easy",
+    SHOW_ANSWER: "Show Answer",
+    DAYS_STR_IVL: "${interval} days",
+    CARD_GENERATED_FROM: "Generated from: ${notePath}",
+    // ...
+};
+
+export default en;
+```
+
+An equivalent `sw.ts` (Swahili) file would look like this:
+
+```typescript
+// Swahili
+
+const sw: IBaseLocale = {
+    ...en, // inherit any missing translations from English
+    EASY: "Rahisi",
+    SHOW_ANSWER: "Onyesha Jibu",
+    DAYS_STR_IVL: "Siku ${interval}",
+};
+
+export default sw;
+```
+
+Two things to keep in mind:
+
+1. Only translate the string values on the right side of each key — never the key names themselves.
+2. Text inside `${}` is a variable placeholder. Leave it as-is; it is replaced with a real value at runtime (for example, `${interval}` becomes `4`, producing `4 days` in English or `Siku 4` in Swahili).

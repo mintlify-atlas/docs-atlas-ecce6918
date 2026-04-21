@@ -1,0 +1,95 @@
+---
+title: "Obsidian Spaced Repetition: full settings reference"
+description: "Complete reference for all configurable settings in Obsidian Spaced Repetition, grouped by flashcards, notes, UI preferences, algorithm, and storage."
+---
+
+The Obsidian Spaced Repetition plugin exposes a wide range of settings accessible via **Settings → Spaced Repetition**. Settings are persisted to `.obsidian/plugins/obsidian-spaced-repetition/data.json` and take effect immediately without restarting Obsidian.
+
+<AccordionGroup>
+  <Accordion title="Flashcard settings">
+    Configure how flashcard decks are identified, ordered, and created from your notes.
+
+    | Setting | Default | Description |
+    |---------|---------|-------------|
+    | `flashcardTags` | `["#flashcards"]` | Tags that mark a note as a flashcard deck. Any note with one of these tags will be scanned for cards. |
+    | `convertFoldersToDecks` | `false` | When enabled, the folder hierarchy of a note is used as the deck hierarchy instead of tags. |
+    | `burySiblingCards` | `false` | Hides the remaining cards from the same note until the following day after one sibling is reviewed. |
+    | `flashcardCardOrder` | `"DueFirstRandom"` | Controls the order in which cards are presented within a deck. Options include `DueFirstRandom`, `DueFirstSequential`, `NewFirstRandom`, `NewFirstSequential`, and `EveryCardRandomDeckAndCard`. |
+    | `flashcardDeckOrder` | `"PrevDeckComplete_Sequential"` | Controls the order in which decks are visited. Options include `PrevDeckComplete_Sequential` and `PrevDeckComplete_Random`. |
+    | `convertClozePatternsToInputs` | `false` | Renders cloze deletions as a text input field instead of a hidden reveal, requiring you to type the answer. |
+    | `convertHighlightsToClozes` | `true` | Treats `==highlighted text==` as a cloze deletion. |
+    | `convertBoldTextToClozes` | `false` | Treats `**bold text**` as a cloze deletion. |
+    | `convertCurlyBracketsToClozes` | `false` | Treats `{{curly braces}}` as a cloze deletion. |
+    | `singleLineCardSeparator` | `"::"` | Separator that splits a single-line card into front and back. |
+    | `singleLineReversedCardSeparator` | `":::"` | Separator for a single-line card that is reviewed in both directions. |
+    | `multilineCardSeparator` | `"?"` | Separator placed on its own line to split a multi-line card. |
+    | `multilineReversedCardSeparator` | `"??"` | Separator for a multi-line card reviewed in both directions. |
+    | `multilineCardEndMarker` | `""` | Optional marker that explicitly ends a multi-line card. Useful when cards appear consecutively. |
+    | `editLaterTag` | `"#edit-later"` | Tag added to cards you want to revisit and improve without interrupting your review session. |
+  </Accordion>
+
+  <Accordion title="Note settings">
+    Configure how whole-note spaced repetition works — which notes are reviewable, how they're queued, and scheduling limits.
+
+    | Setting | Default | Description |
+    |---------|---------|-------------|
+    | `enableNoteReviewPaneOnStartup` | `true` | Opens the Notes Review Queue sidebar panel automatically when Obsidian starts. |
+    | `tagsToReview` | `["#review"]` | Tags that mark a note for whole-note review. Notes with any of these tags (or sub-tags) enter the review queue. |
+    | `noteFoldersToIgnore` | `["**/*.excalidraw.md"]` | Glob patterns for folders or files to exclude from note review. Excalidraw files are excluded by default. |
+    | `openRandomNote` | `false` | When opening the next note to review, choose one at random from the due notes rather than the highest-priority one. |
+    | `autoNextNote` | `false` | Automatically opens the next due note immediately after you submit a review response. |
+    | `disableFileMenuReviewOptions` | `false` | Removes the "Review: Easy / Good / Hard" items from the right-click file menu. |
+    | `maxNDaysNotesReviewQueue` | `365` | The maximum number of days ahead to show in the review queue. Notes scheduled beyond this window are excluded. |
+  </Accordion>
+
+  <Accordion title="UI preferences">
+    Control the visual appearance of the plugin and customize review button labels.
+
+    | Setting | Default | Description |
+    |---------|---------|-------------|
+    | `showRibbonIcon` | `true` | Shows the Spaced Repetition icon in the left ribbon bar for quick access to flashcard review. |
+    | `showStatusBar` | `true` | Displays the number of due cards and notes in the Obsidian status bar. |
+    | `initiallyExpandAllSubdecksInTree` | `false` | Expands all sub-decks in the deck tree view when it first opens. |
+    | `showContextInCards` | `true` | Displays the heading breadcrumb above a card so you know which section of a note it belongs to. |
+    | `showIntervalInReviewButtons` | `true` | Shows the projected next interval (e.g. "4d") on each review response button. |
+    | `flashcardHeightPercentage` | `60` | Height of the flashcard modal as a percentage of the window height (desktop). |
+    | `flashcardWidthPercentage` | `60` | Width of the flashcard modal as a percentage of the window width (desktop). |
+    | `flashcardHeightPercentageMobile` | `100` | Height of the flashcard modal as a percentage of the screen on mobile. |
+    | `flashcardWidthPercentageMobile` | `100` | Width of the flashcard modal as a percentage of the screen on mobile. |
+    | `flashcardAgainText` | `"Again"` | Label for the Again / Reset response button. |
+    | `flashcardHardText` | `"Hard"` | Label for the Hard response button. |
+    | `flashcardGoodText` | `"Good"` | Label for the Good response button. |
+    | `flashcardEasyText` | `"Easy"` | Label for the Easy response button. |
+    | `reviewButtonDelay` | `0` | Milliseconds to delay before the review response buttons become clickable, preventing accidental presses. |
+    | `openViewInNewTab` | `false` | Opens the flashcard review view in a new tab on desktop. |
+    | `openViewInNewTabMobile` | `false` | Opens the flashcard review view in a new tab on mobile. |
+    | `useCustomHotkeys` | `false` | Enables the card review hotkey commands (Again, Hard, Good, Easy, Show Answer, Skip, Reset) so they can be assigned in Settings → Hotkeys. |
+  </Accordion>
+
+  <Accordion title="Algorithm settings">
+    Tune the SM-2-OSR scheduling algorithm. Changes affect future intervals; existing scheduling data is not retroactively recalculated.
+
+    | Setting | Default | Description |
+    |---------|---------|-------------|
+    | `baseEase` | `250` | Starting ease factor (as a percentage) assigned to new cards and notes. Lower values mean items come back sooner on average. |
+    | `lapsesIntervalChange` | `0.5` | Multiplier applied to the current interval when you rate a card Hard. Lower values make hard cards return much sooner. |
+    | `easyBonus` | `1.3` | Extra multiplier applied on top of the ease-adjusted interval when you rate Easy. Higher values grow Easy intervals faster. |
+    | `loadBalance` | `true` | Distributes scheduled reviews more evenly across upcoming days to avoid large spikes in your daily workload. |
+    | `maximumInterval` | `36525` | Cap on the interval in days (36 525 days ≈ 100 years). No card will be scheduled further out than this value. |
+    | `maxLinkFactor` | `1.0` | Maximum weight (0–1) that the average ease of linked notes contributes to a new note's initial ease via PageRank. Set to `0` to ignore link structure entirely. |
+    | `startOfDay` | `"00:00:00"` | The time at which the plugin considers a new day to have started, in `HH:MM:SS` format. Affects when buried cards are unburied and when daily queues reset. |
+  </Accordion>
+
+  <Accordion title="Storage settings">
+    Control where and how scheduling comments are written back into your notes.
+
+    | Setting | Default | Description |
+    |---------|---------|-------------|
+    | `cardCommentOnSameLine` | `false` | When `false` (default), the scheduling HTML comment is written on the line after the card text. When `true`, it is appended to the same line. |
+    | `dataStore` | `"notes"` | Determines where scheduling data is stored. Currently only `"notes"` (inline in each Markdown file) is implemented. A single-file option is planned but not yet available. |
+
+    <Note>
+      The single scheduling file feature — which would move all scheduling data out of individual notes into one dedicated file — is planned but not yet implemented. See [GitHub issue #162](https://github.com/st3v3nmw/obsidian-spaced-repetition/issues/162) for progress.
+    </Note>
+  </Accordion>
+</AccordionGroup>

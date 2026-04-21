@@ -1,0 +1,47 @@
+---
+title: "Scheduling entire notes for spaced repetition review"
+description: "Schedule entire markdown notes for spaced repetition review, organize them into decks by tag, and track what's due in the Note Review Queue."
+---
+
+Note review lets you schedule whole markdown files for spaced repetition — not just individual flashcards. This is useful for conceptual topics, reference material, or any content that's better absorbed by reading an entire document rather than answering discrete questions.
+
+## Getting started
+
+Tag any note with `#review` (the default review tag) and it will appear under **New** in the Note Review Queue. The tag is configurable, so you can change it or add more tags in your plugin settings.
+
+<Note>
+  When you tag a note with `#review`, it doesn't immediately appear in the review queue. You need to first click the flashcard review icon or the status bar counter to trigger a sync.
+</Note>
+
+## Multiple review decks
+
+By default there is a single review deck tied to the `#review` tag. You can configure additional tags in **Settings → Spaced Repetition → Note settings**, and each tag becomes its own named deck in the Note Review Queue.
+
+For example, if you add `#literature` and `#projects` as review tags, you'll see three separate decks in the queue — one per tag.
+
+## Note Review Queue
+
+The Note Review Queue is a sidebar panel that shows all your tagged notes organized by review status. New notes (not yet reviewed) appear at the top, followed by notes grouped by their scheduled due date.
+
+<Info>
+  The queue shows up to **365 days** of upcoming reviews by default. This is controlled by the `maxNDaysNotesReviewQueue` setting, which you can reduce to keep the list more focused.
+</Info>
+
+**To open the queue**, run the command **Open Notes Review Queue in sidebar** (command ID: `srs-open-review-queue-view`) from the Obsidian command palette.
+
+The queue opens automatically when Obsidian starts if the `enableNoteReviewPaneOnStartup` setting is enabled (it is by default). You can disable this in **Settings → Spaced Repetition → Note settings**.
+
+## Status bar indicator
+
+When the plugin is active, the status bar at the bottom of the screen displays **Review: N note(s)** — where N is the number of notes due today, including any overdue notes.
+
+Clicking this counter opens one of the due notes for review immediately.
+
+<CardGroup cols={2}>
+  <Card title="How to review notes" icon="rotate" href="/notes/reviewing">
+    Step through the review workflow: opening a note, rating your recall, and understanding how your schedule updates.
+  </Card>
+  <Card title="Configuration reference" icon="gear" href="/configuration/settings">
+    See all available settings for note review, including review tags, ignored folders, and queue behavior.
+  </Card>
+</CardGroup>
